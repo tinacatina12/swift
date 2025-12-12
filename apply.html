@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Apply - Swift Platforms</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles for Apply Page */
+        :root {
+            --primary-blue: #1e3a8a;
+            --accent-red: #dc2626;
+            --light-blue: #dbeafe;
+            --dark-blue: #0f172a;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #64748b;
+            --white: #ffffff;
+            --black: #0f172a;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            color: var(--black);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #b91c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-red);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo-icon i {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-red);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            font-weight: 600;
+            color: var(--dark-blue);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-red);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+        
+        /* Apply Hero */
+        .apply-hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+        
+        .apply-hero h1 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .apply-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Application Process */
+        .application-process {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .process-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .process-timeline:before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-blue);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .process-step {
+            padding: 20px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 60px;
+        }
+        
+        .process-step:nth-child(odd) {
+            left: 0;
+        }
+        
+        .process-step:nth-child(even) {
+            left: 50%;
+        }
+        
+        .step-content {
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .step-number {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            right: -30px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+        
+        .process-step:nth-child(even) .step-number {
+            left: -30px;
+        }
+        
+        .step-documents {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .step-documents h4 {
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .document-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .document-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .document-icon {
+            color: var(--primary-blue);
+        }
+        
+        /* Eligibility Criteria */
+        .eligibility-criteria {
+            padding: 80px 0;
+        }
+        
+        .criteria-box {
+            background-color: var(--light-blue);
+            border-radius: 8px;
+            padding: 40px;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent-red);
+        }
+        
+        .criteria-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .criteria-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .criteria-icon {
+            color: var(--accent-red);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+        
+        /* Important Dates */
+        .important-dates {
+            padding: 60px 0;
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .dates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .date-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .date-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .date-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .date-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--light-gray);
+        }
+        
+        .final-cta h2 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .final-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-links h4, .footer-social h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--medium-gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-red);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .process-timeline:before {
+                left: 31px;
+            }
+            
+            .process-step {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                left: 0 !important;
+            }
+            
+            .process-step:nth-child(even) {
+                left: 0;
+            }
+            
+            .step-number {
+                left: 0 !important;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0 0 15px 0;
+            }
+            
+            .apply-hero {
+                padding: 120px 0 60px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .step-content {
+                padding: 20px;
+            }
+            
+            .criteria-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dove"></i>
+                </div>
+                <div class="logo-text">Swift <span>Platforms</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="programs.html">Internship Programs</a></li>
+                    <li><a href="apply.html" class="active">How to Apply</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#apply-now" class="btn btn-primary">Apply Now</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="apply-hero">
+        <div class="container">
+            <h1>Your Future Starts Now: Simple Steps to Intern at Swift Platforms</h1>
+            <p>The application process is designed to be straightforward and fair. Follow these four steps to secure your spot in the May 2026 cohort.</p>
+        </div>
+    </section>
+
+    <!-- Application Process -->
+    <section class="application-process">
+        <div class="container">
+            <h2 class="section-title">The Swift 4-Step Application Process</h2>
+            
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Check Eligibility & Guide Review</h3>
+                        <p>Ensure you meet the basic criteria and understand the program expectations before applying. Download and review the Program Guide for detailed track prerequisites.</p>
+                        
+                        <div class="step-documents">
+                            <h4>Eligibility Check:</h4>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-check-circle document-icon"></i>
+                                    <span>Must be enrolled in or recently graduated from an IT/related university/college program.</span>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-check-circle document-icon"></i>
+                                    <span>Minimum GPA requirement of 3.0 (or equivalent).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Online Application Submission</h3>
+                        <p>Complete the comprehensive online application form. Be thorough and highlight your specific skills and interest in your chosen track(s).</p>
+                        
+                        <div class="step-documents">
+                            <h4>Upload Required Documents:</h4>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-file-alt document-icon"></i>
+                                    <span>CV/Resume (PDF format, max 2MB)</span>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-graduation-cap document-icon"></i>
+                                    <span>Academic Transcript (latest)</span>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-edit document-icon"></i>
+                                    <span>Statement of Purpose (max 500 words)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Technical Assessment & Interview</h3>
+                        <p>Shortlisted candidates will be invited for a mandatory, track-specific online technical assessment, followed by a professional interview with the program supervisor.</p>
+                        
+                        <div class="step-documents">
+                            <h4>Action Required:</h4>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-calendar-check document-icon"></i>
+                                    <span>Check your email regularly for scheduling links and assessment instructions.</span>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-laptop-code document-icon"></i>
+                                    <span>Prepare for track-specific technical questions and problem-solving exercises.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Offer and Onboarding</h3>
+                        <p>Successful candidates will receive an official internship offer letter detailing the program start date (May 2026), stipend, and terms. You will then begin the formal onboarding process.</p>
+                        
+                        <div class="step-documents">
+                            <h4>Action Required:</h4>
+                            <div class="document-list">
+                                <div class="document-item">
+                                    <i class="fas fa-file-signature document-icon"></i>
+                                    <span>Accept the offer within 7 days via the provided portal link.</span>
+                                </div>
+                                <div class="document-item">
+                                    <i class="fas fa-user-check document-icon"></i>
+                                    <span>Complete pre-internship documentation and orientation modules.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Criteria -->
+    <section class="eligibility-criteria">
+        <div class="container">
+            <h2 class="section-title">Key Eligibility Criteria</h2>
+            
+            <div class="criteria-box">
+                <p>To ensure a successful internship experience, applicants must meet the following criteria:</p>
+                
+                <div class="criteria-list">
+                    <div class="criteria-item">
+                        <i class="fas fa-university criteria-icon"></i>
+                        <div>
+                            <h4>Academic Status</h4>
+                            <p>Currently enrolled as a final-year student, or a recent graduate (within the last 12 months), from an accredited institution.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="criteria-item">
+                        <i class="fas fa-chart-line criteria-icon"></i>
+                        <div>
+                            <h4>Academic Performance</h4>
+                            <p>Minimum GPA requirement of 3.0 (or equivalent) in your current or most recent academic program.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="criteria-item">
+                        <i class="fas fa-laptop-code criteria-icon"></i>
+                        <div>
+                            <h4>Technical Interest</h4>
+                            <p>Demonstrable interest or foundational knowledge in the chosen internship track through coursework, projects, or prior experience.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="criteria-item">
+                        <i class="fas fa-calendar-alt criteria-icon"></i>
+                        <div>
+                            <h4>Time Commitment</h4>
+                            <p>Commitment to the full duration of the May 2026 program (6 months, full-time).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates -->
+    <section class="important-dates">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Important Dates and Deadlines</h2>
+            
+            <div class="dates-container">
+                <div class="date-card">
+                    <div class="date-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="date-title">Application Window</div>
+                    <div class="date-value">Open Now – Closes March 15, 2026</div>
+                </div>
+                
+                <div class="date-card">
+                    <div class="date-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="date-title">Interviews & Assessments</div>
+                    <div class="date-value">March 20, 2026 – April 10, 2026</div>
+                </div>
+                
+                <div class="date-card">
+                    <div class="date-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="date-title">Program Start Date</div>
+                    <div class="date-value">May 1, 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="apply-now">
+        <div class="container">
+            <h2>Ready to launch your IT future?</h2>
+            <p>Click the button below to access the secure Swift Platforms Application Portal. Begin your journey to becoming an industry-ready IT professional.</p>
+            
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">START APPLICATION NOW</a>
+                <a href="#" class="btn btn-secondary">Download Program Guide</a>
+            </div>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem; color: var(--dark-gray);">
+                <i class="fas fa-lock"></i> Your application information is secure and confidential.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Swift Platforms</div>
+                    <p>Bridging the gap between academic theory and real-world IT practice since 2020.</p>
+                    <p>© Swift Platforms 2025. All Rights Reserved.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Internship Programs</a></li>
+                        <li><a href="apply.html">How to Apply</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;">info@swiftplatforms.com</p>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Designed to launch IT careers since 2020 | Swift Platforms Internship Program</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Animate timeline steps on scroll
+        function animateSteps() {
+            const steps = document.querySelectorAll('.process-step');
+            
+            steps.forEach(step => {
+                const stepPosition = step.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (stepPosition < screenPosition) {
+                    step.style.opacity = '1';
+                    step.style.transform = 'translateX(0)';
+                }
+            });
+        }
+        
+        // Initialize step animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = document.querySelectorAll('.process-step');
+            steps.forEach(step => {
+                step.style.opacity = '0';
+                step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                if (step.classList.contains('process-step:nth-child(odd)')) {
+                    step.style.transform = 'translateX(-50px)';
+                } else {
+                    step.style.transform = 'translateX(50px)';
+                }
+            });
+            
+            // Add active class to current page
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Trigger initial animation
+            setTimeout(animateSteps, 300);
+        });
+        
+        // Animate on scroll
+        window.addEventListener('scroll', animateSteps);
+    </script>
+</body>
+</html>

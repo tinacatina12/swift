@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Platforms - Launch Your IT Career</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-blue: #1e3a8a;
+            --accent-red: #dc2626;
+            --light-blue: #dbeafe;
+            --dark-blue: #0f172a;
+            --light-gray: #f8fafc;
+            --medium-gray: #e2e8f0;
+            --dark-gray: #64748b;
+            --white: #ffffff;
+            --black: #0f172a;
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #b91c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-red);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Full-screen Pop-up Messages Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation-duration: 0.5s;
+            animation-fill-mode: both;
+        }
+        
+        .popup-fullscreen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .popup-content {
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: popupAppear 0.8s ease-out;
+        }
+        
+        .popup-fullscreen h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .popup-fullscreen p {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .popup-countdown {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 40px;
+            border-radius: 50px;
+            min-width: 150px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .skip-popup {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        
+        .skip-popup:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .logo-icon i {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-red);
+        }
+        
+        nav ul {
+            display: flex;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            font-weight: 600;
+            color: var(--dark-blue);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-red);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .countdown {
+            background-color: rgba(30, 58, 138, 0.8);
+            display: inline-block;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .countdown-item {
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* Program Showcase */
+        .programs-showcase {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .program-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .program-content {
+            padding: 25px;
+        }
+        
+        .program-content h3 {
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Bar */
+        .cta-bar {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .cta-bar h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .cta-bar p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-links h4, .footer-social h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--medium-gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-red);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .popup-fullscreen h2 {
+                font-size: 2.8rem;
+            }
+            
+            .popup-fullscreen p {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 99;
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0 0 15px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .countdown-timer {
+                flex-wrap: wrap;
+            }
+            
+            .popup-fullscreen h2 {
+                font-size: 2.2rem;
+            }
+            
+            .popup-fullscreen p {
+                font-size: 1.3rem;
+            }
+            
+            .popup-countdown {
+                font-size: 2rem;
+                padding: 15px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .program-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .popup-fullscreen h2 {
+                font-size: 1.8rem;
+            }
+            
+            .popup-fullscreen p {
+                font-size: 1.1rem;
+            }
+            
+            .popup-content {
+                padding: 25px;
+            }
+            
+            .popup-countdown {
+                font-size: 1.8rem;
+                padding: 10px 20px;
+                bottom: 30px;
+            }
+        }
+        
+        /* Animation Keyframes */
+        @keyframes popupAppear {
+            0% { 
+                transform: scale(0.5) translateY(50px);
+                opacity: 0;
+            }
+            100% { 
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes slideOutLeft {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes slideOutRight {
+            from { transform: translateX(0); }
+            to { transform: translateX(100%); }
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes zoomOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full-screen Pop-up Messages -->
+    <div id="popupContainer">
+        <!-- Popup 1: Urgent Deadline Alert -->
+        <div id="popup1" class="popup-overlay" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); display: none;">
+            <div class="popup-fullscreen">
+                <div class="popup-content">
+                    <h2>URGENT: DEADLINE ALERT!</h2>
+                    <p>THE APPLICATION WINDOW FOR MAY 2026 INTERNSHIPS IS CLOSING SOON! SECURE YOUR SPOT TO TRANSFORM YOUR CAREER!</p>
+                </div>
+                <div class="popup-countdown" id="countdown1">10</div>
+                <button class="skip-popup" onclick="skipPopup(1)">SKIP</button>
+            </div>
+        </div>
+        
+        <!-- Popup 2: New Track Added -->
+        <div id="popup2" class="popup-overlay" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); display: none;">
+            <div class="popup-fullscreen">
+                <div class="popup-content">
+                    <h2>NEW TRACK ADDED!</h2>
+                    <p>EXPLORE OUR EXPANDED CYBER SECURITY PROGRAM! LEARN DEFENSE, ETHICAL HACKING, AND THREAT ANALYSIS FROM EXPERTS!</p>
+                </div>
+                <div class="popup-countdown" id="countdown2">10</div>
+                <button class="skip-popup" onclick="skipPopup(2)">SKIP</button>
+            </div>
+        </div>
+        
+        <!-- Popup 3: May 2026 Launch -->
+        <div id="popup3" class="popup-overlay" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); display: none;">
+            <div class="popup-fullscreen">
+                <div class="popup-content">
+                    <h2>MAY 2026 LAUNCH!</h2>
+                    <p>GET READY! OUR NEXT COHORT KICKS OFF ON MAY 1, 2026. START YOUR JOURNEY TOWARD IT EXCELLENCE!</p>
+                </div>
+                <div class="popup-countdown" id="countdown3">10</div>
+                <button class="skip-popup" onclick="skipPopup(3)">SKIP</button>
+            </div>
+        </div>
+        
+        <!-- Popup 4: Internship Success -->
+        <div id="popup4" class="popup-overlay" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%); display: none;">
+            <div class="popup-fullscreen">
+                <div class="popup-content">
+                    <h2>INTERNSHIP SUCCESS!</h2>
+                    <p>90% OF OUR PAST INTERNS RECEIVED JOB OFFERS WITHIN 6 MONTHS OF GRADUATION. YOUR CAREER STARTS HERE!</p>
+                </div>
+                <div class="popup-countdown" id="countdown4">10</div>
+                <button class="skip-popup" onclick="skipPopup(4)">SKIP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Website Content (hidden until popups are done) -->
+    <div id="websiteContent" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <div class="logo-text">Swift <span>Platforms</span></div>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Internship Programs</a></li>
+                        <li><a href="apply.html">How to Apply</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="apply.html" class="btn btn-primary">Apply Now</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Launch Your IT Career. Swiftly.</h1>
+                <p>Gain Real-World Experience. Achieve Certification. Start May 2026.</p>
+                
+                <div class="countdown">
+                    <div class="countdown-title">Next Cohort Starts In:</div>
+                    <div class="countdown-timer">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="apply.html" class="btn btn-primary">Apply Now</a>
+                    <a href="about.html" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Showcase -->
+        <section class="programs-showcase">
+            <div class="container">
+                <h2 class="section-title">Explore Our High-Demand Internship Tracks</h2>
+                
+                <div class="program-cards">
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Software Development</h3>
+                            <p>Build your portfolio with hands-on projects in popular languages like Python, Java, and JavaScript. Focus on Agile methodology.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Cyber Security</h3>
+                            <p>Defend against threats! Focus on ethical hacking, penetration testing, compliance, and security operations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Networking</h3>
+                            <p>Master the design, configuration, and management of modern enterprise networks. Focus on Cisco/Juniper fundamentals.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="programs.html" class="btn btn-secondary">View All Programs</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Bar -->
+        <section class="cta-bar">
+            <div class="container">
+                <h2>Ready to build your future?</h2>
+                <p>Download our comprehensive program guide to learn more about all internship tracks, eligibility requirements, and the application process.</p>
+                <a href="#" class="btn" style="background-color: white; color: #1e3a8a;">Download Program Guide</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <div class="footer-logo">Swift Platforms</div>
+                        <p>Bridging the gap between academic theory and real-world IT practice since 2020.</p>
+                        <p>© Swift Platforms 2025. All Rights Reserved.</p>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="programs.html">Internship Programs</a></li>
+                            <li><a href="apply.html">How to Apply</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-social">
+                        <h4>Connect With Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p style="margin-top: 20px;">info@swiftplatforms.com</p>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>Designed to launch IT careers since 2020 | Swift Platforms Internship Program</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        if (mobileMenuBtn && mainNav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // Countdown timer to May 1, 2026
+        function updateCountdown() {
+            const targetDate = new Date('May 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeRemaining = targetDate - now;
+            
+            if (timeRemaining > 0) {
+                const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+                
+                const daysElement = document.getElementById('days');
+                const hoursElement = document.getElementById('hours');
+                const minutesElement = document.getElementById('minutes');
+                const secondsElement = document.getElementById('seconds');
+                
+                if (daysElement) daysElement.textContent = days.toString().padStart(2, '0');
+                if (hoursElement) hoursElement.textContent = hours.toString().padStart(2, '0');
+                if (minutesElement) minutesElement.textContent = minutes.toString().padStart(2, '0');
+                if (secondsElement) secondsElement.textContent = seconds.toString().padStart(2, '0');
+            }
+        }
+        
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Full-screen popup functionality
+        let currentPopup = 1;
+        let totalPopups = 4;
+        let popupTimers = [];
+        let countdownTimers = [];
+        
+        function showPopup(popupId) {
+            const popup = document.getElementById(`popup${popupId}`);
+            popup.style.display = 'flex';
+            
+            // Set different entrance animations for each popup
+            if (popupId === 1) {
+                popup.style.animation = 'fadeIn 0.5s';
+            } else if (popupId === 2) {
+                popup.style.animation = 'slideInLeft 0.5s';
+            } else if (popupId === 3) {
+                popup.style.animation = 'slideInRight 0.5s';
+            } else if (popupId === 4) {
+                popup.style.animation = 'zoomIn 0.5s';
+            }
+            
+            // Start countdown timer
+            let countdown = 10;
+            const countdownElement = document.getElementById(`countdown${popupId}`);
+            
+            // Update countdown every second
+            const countdownTimer = setInterval(() => {
+                countdown--;
+                if (countdownElement) {
+                    countdownElement.textContent = countdown;
+                }
+                
+                // When countdown reaches 0, go to next popup
+                if (countdown <= 0) {
+                    clearInterval(countdownTimer);
+                    nextPopup();
+                }
+            }, 1000);
+            
+            // Store timer for cleanup
+            countdownTimers[popupId] = countdownTimer;
+            
+            // Set auto-close after 10 seconds
+            const closeTimer = setTimeout(() => {
+                nextPopup();
+            }, 10000);
+            
+            popupTimers[popupId] = closeTimer;
+        }
+        
+        function hidePopup(popupId) {
+            const popup = document.getElementById(`popup${popupId}`);
+            
+            // Clear timers
+            if (popupTimers[popupId]) {
+                clearTimeout(popupTimers[popupId]);
+            }
+            if (countdownTimers[popupId]) {
+                clearInterval(countdownTimers[popupId]);
+            }
+            
+            // Set exit animation based on popup
+            if (popupId === 1) {
+                popup.style.animation = 'fadeOut 0.5s';
+            } else if (popupId === 2) {
+                popup.style.animation = 'slideOutLeft 0.5s';
+            } else if (popupId === 3) {
+                popup.style.animation = 'slideOutRight 0.5s';
+            } else if (popupId === 4) {
+                popup.style.animation = 'zoomOut 0.5s';
+            }
+            
+            // Hide after animation
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 500);
+        }
+        
+        function skipPopup(popupId) {
+            hidePopup(popupId);
+            nextPopup();
+        }
+        
+        function nextPopup() {
+            // Hide current popup
+            hidePopup(currentPopup);
+            
+            // Move to next popup
+            currentPopup++;
+            
+            if (currentPopup <= totalPopups) {
+                // Show next popup after a brief delay
+                setTimeout(() => {
+                    showPopup(currentPopup);
+                }, 500);
+            } else {
+                // All popups done, show website content
+                setTimeout(() => {
+                    document.getElementById('websiteContent').style.display = 'block';
+                    document.body.style.overflow = 'auto';
+                }, 500);
+            }
+        }
+        
+        // Show first popup on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Prevent scrolling while popups are active
+            document.body.style.overflow = 'hidden';
+            
+            // Start with first popup
+            showPopup(1);
+        });
+    </script>
+</body>
+</html>
